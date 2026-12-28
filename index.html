@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarvo – Trainingsplan für Android</title>
+<meta name="description" content="Fertiger Trainingsplan in wenigen Minuten, jedes Training festgehalten – ohne Konto und ohne Werbung. Nur für Android.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'%3E%3Cpath fill='%2300A06F' fill-rule='evenodd' d='M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0ZM-0.2 0A0.2 0.2 0 1 0 0.2 0A0.2 0.2 0 1 0 -0.2 0ZM-0.4085 -0.629A0.75 0.75 0 0 1 0.4085 -0.629A0.15 0.15 0 0 1 0.2451 -0.3774A0.45 0.45 0 0 0 -0.2451 -0.3774A0.15 0.15 0 0 1 -0.4085 -0.629ZM0.749 -0.0393A0.75 0.75 0 0 1 0.3405 0.6683A0.15 0.15 0 0 1 0.2043 0.401A0.45 0.45 0 0 0 0.4494 -0.0236A0.15 0.15 0 0 1 0.749 -0.0393ZM-0.3405 0.6683A0.75 0.75 0 0 1 -0.749 -0.0393A0.15 0.15 0 0 1 -0.4494 -0.0236A0.45 0.45 0 0 0 -0.2043 0.401A0.15 0.15 0 0 1 -0.3405 0.6683Z'/%3E%3C/svg%3E">
+<style>
+  /* Farben wie in der App (src/styles/theme.css): heller Grund #F7F6F4, Grün #00A06F; dunkel #0B0B0C und #00E0A8. */
+  :root { color-scheme: light dark; --bg:#f7f6f4; --fg:#16171a; --muted:#5f666b; --accent:#00a06f; --on-accent:#ffffff; --link:#007a56; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0b0c; --fg:#ececec; --muted:#9aa3a9; --accent:#00e0a8; --on-accent:#0b0b0c; --link:#00e0a8; } }
+  html { background: var(--bg); }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: var(--fg);
+         font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 26rem;
+         margin: 0 auto; padding: 3rem 1.5rem 2rem; box-sizing: border-box; }
+  /* Wortmarke „TARV◎“ wie in der App: Scheibe so hoch wie die Versalien (0,7275 em), Abstand 4/28 em. */
+  .marke { display: flex; align-items: center; gap: .1429em; margin: 0 0 2rem; font-size: 2.5rem; font-weight: 700;
+           letter-spacing: .04em; line-height: 1; }
+  .marke svg { width: .7275em; height: .7275em; flex-shrink: 0; display: block; }
+  .marke path { fill: var(--accent); }
+  h1 { font-size: 1.6rem; line-height: 1.3; font-weight: 700; margin: 0 0 2.25rem; }
+  .knopf { display: block; padding: 1.05rem 1.25rem; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+           text-align: center; text-decoration: none; font-size: 1.2rem; font-weight: 700; }
+  .knopf:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  .hinweis { margin: .9rem 0 0; text-align: center; color: var(--muted); font-size: .95rem; }
+  footer { padding: 1.5rem; text-align: center; font-size: .9rem; color: var(--muted); }
+  footer a { color: var(--link); margin: 0 .6rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marke" role="img" aria-label="Tarvo">
+    <span aria-hidden="true">TARV</span>
+    <svg viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0ZM-0.2 0A0.2 0.2 0 1 0 0.2 0A0.2 0.2 0 1 0 -0.2 0ZM-0.4085 -0.629A0.75 0.75 0 0 1 0.4085 -0.629A0.15 0.15 0 0 1 0.2451 -0.3774A0.45 0.45 0 0 0 -0.2451 -0.3774A0.15 0.15 0 0 1 -0.4085 -0.629ZM0.749 -0.0393A0.75 0.75 0 0 1 0.3405 0.6683A0.15 0.15 0 0 1 0.2043 0.401A0.45 0.45 0 0 0 0.4494 -0.0236A0.15 0.15 0 0 1 0.749 -0.0393ZM-0.3405 0.6683A0.75 0.75 0 0 1 -0.749 -0.0393A0.15 0.15 0 0 1 -0.4494 -0.0236A0.45 0.45 0 0 0 -0.2043 0.401A0.15 0.15 0 0 1 -0.3405 0.6683Z"/></svg>
+  </div>
+
+  <h1>Fertiger Trainingsplan in wenigen Minuten, jedes Training festgehalten – ohne Konto und ohne Werbung.</h1>
+
+  <a class="knopf" id="play" href="https://play.google.com/store/apps/details?id=com.tarvo.app">Jetzt im Google Play Store</a>
+  <p class="hinweis">Nur für Android</p>
+</main>
+
+<footer>
+  <a href="datenschutz.html">Datenschutz</a>
+  <a href="impressum.html">Impressum</a>
+</footer>
+
+<script>
+  // Übernimmt die Kampagnenangaben dieser Adresse (nur utm_source, utm_medium, utm_campaign, utm_content) in den
+  // Parameter „referrer“ des Play-Links, damit Google Play die Traffic-Quelle zuordnen kann. Keine Weiterleitung,
+  // nichts wird gespeichert oder gesendet: Es ändert nur das Ziel des Links, den der Besucher selbst antippt.
+  (function () {
+    var link = document.getElementById('play');
+    var werte = new URLSearchParams(window.location.search);
+    var teile = [];
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (name) {
+      var wert = werte.get(name);
+      if (wert) teile.push(name + '=' + encodeURIComponent(wert.slice(0, 100)));
+    });
+    if (teile.length) link.href += '&referrer=' + encodeURIComponent(teile.join('&'));
+  })();
+</script>
+</body>
+</html>
